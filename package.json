@@ -1,13 +1,15 @@
 {
   "name": "@niiiiiiile/iw-backlog-cli",
   "version": "0.1.0",
-  "description": "Nulab Backlog の課題・プロジェクトを操作する CLI ツール",
+  "description": "CLI for Nulab Backlog issue and project management",
   "type": "module",
   "bin": {
     "backlog": "./dist/index.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    ".env.example"
   ],
   "scripts": {
     "build": "tsc",
@@ -24,6 +26,14 @@
   ],
   "author": "Teruaki Iwane",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Niiiiile/backlog-cli.git"
+  },
+  "homepage": "https://github.com/Niiiiile/backlog-cli#readme",
+  "bugs": {
+    "url": "https://github.com/Niiiiile/backlog-cli/issues"
+  },
   "engines": {
     "node": ">=20.0.0"
   },

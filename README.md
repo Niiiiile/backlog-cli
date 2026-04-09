@@ -56,7 +56,7 @@ npx @niiiiiiile/iw-backlog-cli issue list
 ### Run from source
 
 ```bash
-git clone https://github.com/niiiiiiile/backlog-cli.git
+git clone https://github.com/Niiiiile/backlog-cli.git
 cd backlog-cli
 npm install
 npm run dev -- --help
