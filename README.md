@@ -1,28 +1,59 @@
 # backlog-cli
 
-[Nulab Backlog](https://backlog.com/) の課題・プロジェクトをターミナルから操作する CLI ツールです。
+`backlog-cli` は [Nulab Backlog](https://backlog.com/) の課題・プロジェクトをターミナルから操作する CLI ツールです。`setup` / `profile` による接続情報管理と、`issue` / `project` / `whoami` による日常操作を一貫したフローで提供します。
 
-## 特徴
+![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)
+![CLI](https://img.shields.io/badge/interface-CLI-4D4D4D)
+![License](https://img.shields.io/badge/license-MIT-blue)
+
+## Table of contents
+
+* [Overview](#overview)
+* [Features](#features)
+* [Installation](#installation)
+  + [Install globally](#install-globally)
+  + [Run with npx](#run-with-npx)
+  + [Run from source](#run-from-source)
+* [Quick start](#quick-start)
+* [Profiles](#profiles)
+* [Environment variables](#environment-variables)
+* [Authentication check](#authentication-check)
+* [Credential precedence](#credential-precedence)
+* [Usage](#usage)
+  + [Issue commands](#issue-commands)
+  + [Project commands](#project-commands)
+  + [Profile commands](#profile-commands)
+* [Development](#development)
+* [License](#license)
+
+## Overview
+
+`backlog-cli` は Backlog の API をシンプルに扱うための CLI です。初回は `backlog setup` で接続情報を保存し、その後は `backlog issue ...` や `backlog project ...` をそのまま実行できます。複数スペースを扱う場合も `profile` で切り替えできます。
+
+## Features
 
 - 課題の一覧取得・詳細確認・作成・更新・削除・コメント操作
 - プロジェクト一覧取得・詳細確認
-- 複数スペースを「プロファイル」で管理
-- 認証情報はフラグ / プロファイル / 環境変数の優先順位で解決
+- `setup` / `profile` による複数スペース管理
+- `whoami` による接続確認
+- フラグ / プロファイル / 環境変数の優先順位による資格情報解決
 
-## インストール
+## Installation
+
+### Install globally
 
 ```bash
 npm install -g @niiiiiiile/iw-backlog-cli
 ```
 
-### npx で直接実行（インストール不要）
+### Run with npx
 
 ```bash
 npx @niiiiiiile/iw-backlog-cli --help
 npx @niiiiiiile/iw-backlog-cli issue list
 ```
 
-### ソースから実行（開発用）
+### Run from source
 
 ```bash
 git clone https://github.com/niiiiiiile/backlog-cli.git
@@ -31,20 +62,39 @@ npm install
 npm run dev -- --help
 ```
 
-## セットアップ
-
-### プロファイルを登録する（推奨）
+## Quick start
 
 ```bash
-backlog profile add work \
+backlog setup \
   --url https://yourspace.backlog.com \
   --api-key YOUR_API_KEY \
   --project-key MYPROJECT
 ```
 
-初回登録したプロファイルは自動でデフォルトになります。
+初回登録時は `default` プロファイルに保存され、自動でデフォルトになります。
 
-### 環境変数で設定する
+## Profiles
+
+複数スペースを使い分ける場合は `profile` を使います。
+
+```bash
+# work プロファイルを追加
+backlog profile add work \
+  --url https://yourspace.backlog.com \
+  --api-key YOUR_API_KEY \
+  --project-key MYPROJECT
+
+# プロファイル一覧
+backlog profile list
+
+# デフォルト切り替え
+backlog profile use work
+
+# 実行時だけ別プロファイルを使う
+backlog issue list --profile work
+```
+
+## Environment variables
 
 `.env.example` を参考に環境変数を設定することもできます。
 
@@ -54,9 +104,25 @@ export BACKLOG_API_KEY=your_api_key_here
 export BACKLOG_PROJECT_KEY=MYPROJECT
 ```
 
-## コマンド一覧
+## Authentication check
 
-### `backlog issue` — 課題操作
+```bash
+backlog whoami
+```
+
+## Credential precedence
+
+1. コマンドフラグ（`--url`, `--api-key`, `--project-key`）
+2. 設定ファイルのプロファイル（`--profile` または default）
+3. 環境変数（`BACKLOG_BASE_URL`, `BACKLOG_API_KEY`, `BACKLOG_PROJECT_KEY`）
+
+## Usage
+
+```bash
+backlog --help
+```
+
+### Issue commands
 
 | サブコマンド | 説明 |
 |---|---|
@@ -91,7 +157,7 @@ backlog issue update PROJ-123 --status-id 4 --comment "対応完了"
 backlog issue comments PROJ-123
 ```
 
-### `backlog project` — プロジェクト操作
+### Project commands
 
 | サブコマンド | 説明 |
 |---|---|
@@ -103,7 +169,7 @@ backlog project list
 backlog project get MYPROJECT
 ```
 
-### `backlog profile` — プロファイル管理
+### Profile commands
 
 | サブコマンド | 説明 |
 |---|---|
@@ -113,25 +179,24 @@ backlog project get MYPROJECT
 | `use <name>` | デフォルトプロファイルを変更 |
 
 ```bash
-# プロファイル一覧
-backlog profile list
-
-# 複数スペースを管理
 backlog profile add personal --url https://myspace.backlog.jp --api-key KEY2 --project-key MYPROJ
 
-# 別プロファイルを使う
-backlog issue list --profile personal
+# プロファイル一覧
+backlog profile list
 ```
 
-## 認証情報の優先順位
+## Development
 
-1. コマンドフラグ（`--url`, `--api-key`, `--project-key`）
-2. 設定ファイルのプロファイル（`--profile` または default）
-3. 環境変数（`BACKLOG_BASE_URL`, `BACKLOG_API_KEY`, `BACKLOG_PROJECT_KEY`）
+```bash
+# 依存関係のインストール
+npm install
 
-## 要件
+# TypeScript のビルド
+npm run build
 
-- Node.js >= 20.0.0
+# ビルドなしで直接実行
+npm run dev -- --help
+```
 
 ## ライセンス
 
