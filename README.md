@@ -12,13 +12,20 @@
 ## インストール
 
 ```bash
-npm install -g backlog-cli
+npm install -g @teruakiiwane/backlog-cli
+```
+
+### npx で直接実行（インストール不要）
+
+```bash
+npx @teruakiiwane/backlog-cli --help
+npx @teruakiiwane/backlog-cli issue list
 ```
 
 ### ソースから実行（開発用）
 
 ```bash
-git clone https://github.com/your-username/backlog-cli.git
+git clone https://github.com/teruakiiwane/backlog-cli.git
 cd backlog-cli
 npm install
 npm run dev -- --help
