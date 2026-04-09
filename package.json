@@ -1,5 +1,5 @@
 {
-  "name": "@niiiiiiile/backlog-cli",
+  "name": "@niiiiiiile/iw-backlog-cli",
   "version": "0.1.0",
   "description": "Nulab Backlog の課題・プロジェクトを操作する CLI ツール",
   "type": "module",

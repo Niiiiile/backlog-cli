@@ -12,14 +12,14 @@
 ## インストール
 
 ```bash
-npm install -g @niiiiiiile/backlog-cli
+npm install -g @niiiiiiile/iw-backlog-cli
 ```
 
 ### npx で直接実行（インストール不要）
 
 ```bash
-npx @niiiiiiile/backlog-cli --help
-npx @niiiiiiile/backlog-cli issue list
+npx @niiiiiiile/iw-backlog-cli --help
+npx @niiiiiiile/iw-backlog-cli issue list
 ```
 
 ### ソースから実行（開発用）
