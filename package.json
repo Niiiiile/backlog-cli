@@ -1,0 +1,38 @@
+{
+  "name": "backlog-cli",
+  "version": "0.1.0",
+  "description": "Nulab Backlog の課題・プロジェクトを操作する CLI ツール",
+  "type": "module",
+  "bin": {
+    "backlog": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "backlog",
+    "nulab",
+    "cli",
+    "issue",
+    "project-management"
+  ],
+  "author": "Teruaki Iwane",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "incur": "^0.3.25"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}
