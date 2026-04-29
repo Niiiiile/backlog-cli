@@ -1,6 +1,6 @@
 # backlog-cli
 
-`backlog-cli` は [Nulab Backlog](https://backlog.com/) の課題・プロジェクトをターミナルから操作する CLI ツールです。`setup` / `profile` による接続情報管理と、`issue` / `project` / `whoami` による日常操作を一貫したフローで提供します。
+`backlog-cli` は [Nulab Backlog](https://backlog.com/) の課題・ドキュメント・プロジェクトをターミナルから操作する CLI ツールです。`setup` / `profile` による接続情報管理と、`issue` / `document` / `project` / `whoami` による日常操作を一貫したフローで提供します。
 
 ![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)
 ![CLI](https://img.shields.io/badge/interface-CLI-4D4D4D)
@@ -21,6 +21,7 @@
 * [Credential precedence](#credential-precedence)
 * [Usage](#usage)
   + [Issue commands](#issue-commands)
+  + [Document commands](#document-commands)
   + [Project commands](#project-commands)
   + [Profile commands](#profile-commands)
 * [Development](#development)
@@ -28,11 +29,12 @@
 
 ## Overview
 
-`backlog-cli` は Backlog の API をシンプルに扱うための CLI です。初回は `backlog setup` で接続情報を保存し、その後は `backlog issue ...` や `backlog project ...` をそのまま実行できます。複数スペースを扱う場合も `profile` で切り替えできます。
+`backlog-cli` は Backlog の API をシンプルに扱うための CLI です。初回は `backlog setup` で接続情報を保存し、その後は `backlog issue ...`、`backlog document ...`、`backlog project ...` をそのまま実行できます。複数スペースを扱う場合も `profile` で切り替えできます。
 
 ## Features
 
 - 課題の一覧取得・詳細確認・作成・更新・削除・コメント操作
+- ドキュメントの一覧取得・本文確認
 - プロジェクト一覧取得・詳細確認
 - `setup` / `profile` による複数スペース管理
 - `whoami` による接続確認
@@ -155,6 +157,26 @@ backlog issue update PROJ-123 --status-id 4 --comment "対応完了"
 
 # コメント一覧
 backlog issue comments PROJ-123
+```
+
+### Document commands
+
+Backlog のドキュメント機能から、プロジェクト内のドキュメント一覧と本文を取得できます。
+
+| サブコマンド | 説明 |
+|---|---|
+| `list` | プロジェクト内ドキュメントの一覧を取得（キーワード検索可） |
+| `get <documentIdOrUrl>` | ドキュメントの詳細を取得（本文は `plain` / `json`） |
+
+```bash
+# 最新20件を取得
+backlog document list
+
+# キーワード検索
+backlog document list --keyword 手順
+
+# ドキュメント URL から詳細を取得
+backlog document get https://yourspace.backlog.com/document/MYPROJECT/019d897d557b77d6a6dcda7ecb857ec7
 ```
 
 ### Project commands
